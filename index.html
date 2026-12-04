@@ -2,61 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BURISHAR | Premium Marketplace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BURISHAR | Shopping</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f7f2;color:#17352d}
 header{background:#10382e;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.cart{background:#e8f1e9;color:#10382e;padding:10px 14px;border-radius:25px;font-weight:bold}
+button{cursor:pointer}
+.cartbtn,.btn{border:0;border-radius:25px;padding:12px 17px;font-weight:bold}
+.cartbtn{background:white;color:#10382e}
 .search{padding:18px 5%;background:white}
-.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:30px;font-size:15px}
-nav{display:flex;justify-content:center;gap:25px;padding:15px;background:white;flex-wrap:wrap}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:30px;font-size:16px}
+nav{display:flex;justify-content:center;gap:22px;padding:16px;background:white;flex-wrap:wrap}
 nav a{color:#17352d;text-decoration:none;font-weight:bold}
 .hero{margin:20px 5%;padding:45px 20px;border-radius:18px;background:linear-gradient(120deg,#dcebe0,#f5ead8);text-align:center}
-.hero small{letter-spacing:3px;color:#527365;font-weight:bold}
-.hero h1{font-size:34px;margin:15px 0;color:#10382e}
-.hero p{line-height:1.6;color:#425b50}
-.btn{background:#10382e;color:white;border:0;padding:14px 25px;border-radius:30px;font-weight:bold;cursor:pointer}
+.hero h1{font-size:34px}
+.btn{background:#10382e;color:white}
 section{padding:15px 5%}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.heading h2{font-size:23px}
+h2{font-size:23px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.category{background:white;border-radius:12px;padding:16px 5px;text-align:center;font-size:13px;font-weight:bold}
+.category{background:white;border-radius:12px;padding:15px 4px;text-align:center;font-size:13px;font-weight:bold}
 .category span{display:block;font-size:27px;margin-bottom:8px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .product{background:white;border-radius:14px;overflow:hidden;padding-bottom:14px}
-.product img{width:100%;height:145px;object-fit:cover;background:#eee}
+.product img{width:100%;height:145px;object-fit:cover}
 .product h3{font-size:14px;margin:12px 10px 6px}
-.product p{margin:5px 10px;color:#527365;font-weight:bold}
-.product button{margin:8px 10px;background:#10382e;color:white;border:0;padding:10px;border-radius:8px;width:calc(100% - 20px)}
-footer{margin-top:30px;background:#10382e;color:white;text-align:center;padding:30px 15px}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.hero{padding:70px}.hero h1{font-size:48px}}
+.price{margin:5px 10px;color:#527365;font-weight:bold}
+.actions{display:flex;gap:6px;margin:10px}
+.actions button{flex:1;padding:10px 4px;border:0;border-radius:7px;font-size:12px;font-weight:bold}
+.add{background:#e4eee7;color:#10382e}
+.buy{background:#10382e;color:white}
+.panel{display:none;position:fixed;inset:0;background:#0008;z-index:5;justify-content:center;align-items:center;padding:12px}
+.panelbox{background:white;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:20px;border-radius:16px;color:#17352d}
+.panelhead{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#eee;border-radius:50%;padding:9px}
+.cartrow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ddd;padding:12px 0}
+.qty button{border:0;background:#e4eee7;padding:7px 11px;border-radius:5px}
+.total{font-size:19px;font-weight:bold;margin:18px 0}
+.field{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.full{width:100%;padding:14px;border:0;border-radius:8px;background:#10382e;color:white;font-weight:bold}
+.note{font-size:12px;color:#777;line-height:1.5}
+footer{text-align:center;background:#10382e;color:white;padding:25px;margin-top:30px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.hero{padding:65px}}
 </style>
 </head>
 <body>
-<header><div class="logo">BURISHAR</div><div class="cart">Cart: <span id="count">0</span></div></header>
-<div class="search"><input id="search" type="search" placeholder="Search your favourite products..." oninput="searchProducts()"></div>
+<header>
+<div class="logo">BURISHAR</div>
+<button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+<div class="search"><input id="search" placeholder="Search your favourite products..." oninput="searchProducts()"></div>
 <nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a></nav>
-<div class="hero"><small>WELCOME TO BURISHAR</small><h1>Discover Your Style.</h1><p>Explore quality products, modern fashion and everyday essentials.</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div>
-<section id="categories"><div class="heading"><h2>Shop Categories</h2></div><div class="categories">
-<div class="category"><span>👕</span>Fashion</div>
-<div class="category"><span>📱</span>Electronics</div>
-<div class="category"><span>👟</span>Shoes</div>
-<div class="category"><span>⌚</span>Watches</div>
+<div class="hero"><p>WELCOME TO BURISHAR</p><h1>Discover Your Style.</h1><p>Explore quality products and everyday essentials.</p><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button></div>
+<section id="categories"><h2>Shop Categories</h2><div class="categories">
+<div class="category"><span>👕</span>Fashion</div><div class="category"><span>📱</span>Electronics</div><div class="category"><span>👟</span>Shoes</div><div class="category"><span>⌚</span>Watches</div>
 </div></section>
-<section id="products"><div class="heading"><h2>Featured Products</h2></div><div class="products" id="productList">
-<div class="product"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch"><h3>Classic Watch</h3><p>৳ 1,250</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes"><h3>Premium Sneakers</h3><p>৳ 2,100</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-shirt"><h3>Classic T-Shirt</h3><p>৳ 650</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones"><h3>Wireless Headphones</h3><p>৳ 1,800</p><button onclick="addCart()">Add to Cart</button></div>
+<section id="products"><h2>Featured Products</h2><div class="products" id="productList">
+<div class="product" data-name="Classic Watch"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch"><h3>Classic Watch</h3><p class="price">৳ 1,250</p><div class="actions"><button class="add" onclick="addCart('watch')">Add to Cart</button><button class="buy" onclick="buyNow('watch')">Buy Now</button></div></div>
+<div class="product" data-name="Premium Sneakers"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes"><h3>Premium Sneakers</h3><p class="price">৳ 2,100</p><div class="actions"><button class="add" onclick="addCart('shoes')">Add to Cart</button><button class="buy" onclick="buyNow('shoes')">Buy Now</button></div></div>
+<div class="product" data-name="Classic T Shirt"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-shirt"><h3>Classic T-Shirt</h3><p class="price">৳ 650</p><div class="actions"><button class="add" onclick="addCart('shirt')">Add to Cart</button><button class="buy" onclick="buyNow('shirt')">Buy Now</button></div></div>
+<div class="product" data-name="Wireless Headphones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones"><h3>Wireless Headphones</h3><p class="price">৳ 1,800</p><div class="actions"><button class="add" onclick="addCart('headphones')">Add to Cart</button><button class="buy" onclick="buyNow('headphones')">Buy Now</button></div></div>
 </div></section>
-<footer id="about"><h2>BURISHAR</h2><p>Your Premium Online Marketplace</p><p>Quality • Style • Trust</p><p>© 2026 BURISHAR. All rights reserved.</p></footer>
+<div class="panel" id="cartPanel"><div class="panelbox">
+<div class="panelhead"><h2>Your Shopping Cart</h2><button class="close" onclick="closePanels()">✕</button></div>
+<div id="cartItems"></div><div class="total" id="cartTotal">Total: ৳ 0</div>
+<button class="full" onclick="checkout()">Proceed to Checkout</button>
+</div></div>
+<div class="panel" id="checkoutPanel"><div class="panelbox">
+<div class="panelhead"><h2>Checkout</h2><button class="close" onclick="closePanels()">✕</button></div>
+<div id="checkoutSummary"></div>
+<form onsubmit="submitOrder(event)">
+<label>Your Name</label><input class="field" id="customerName" required placeholder="Enter your name">
+<label>Phone Number</label><input class="field" id="customerPhone" type="tel" required placeholder="01XXXXXXXXX">
+<label>Delivery Address</label><textarea class="field" id="customerAddress" required placeholder="Enter full delivery address"></textarea>
+<button class="full" type="submit">Review Order</button>
+</form>
+<p class="note">Demo checkout only: this form does not send or save a real order. A secure order service and payment integration must be connected before accepting customer orders.</p>
+</div></div>
+<footer id="about"><h2>BURISHAR</h2><p>Your Premium Online Marketplace</p><p>Quality • Style • Trust</p><p>© 2026 BURISHAR</p></footer>
 <script>
-let cart=0;
-function addCart(){cart++;document.getElementById('count').textContent=cart;alert('Product added to cart!')}
-function searchProducts(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>{p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none'})}
+const products={
+watch:{name:'Classic Watch',price:1250},
+shoes:{name:'Premium Sneakers',price:2100},
+shirt:{name:'Classic T-Shirt',price:650},
+headphones:{name:'Wireless Headphones',price:1800}
+};
+let cart=JSON.parse(localStorage.getItem('burisharCart')||'{}');
+function save(){localStorage.setItem('burisharCart',JSON.stringify(cart));updateCount()}
+function updateCount(){document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function addCart(id){cart[id]=(cart[id]||0)+1;save();alert(products[id].name+' added to cart!')}
+function buyNow(id){cart={[id]:1};save();closePanels();checkout()}
+function openCart(){renderCart();document.getElementById('cartPanel').style.display='flex'}
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none')}
+function renderCart(){
+let html='',total=0;
+Object.keys(cart).forEach(id=>{if(!cart[id])return;let p=products[id],sub=p.price*cart[id];total+=sub;html+=`<div class="cartrow"><div><b>${p.name}</b><br>৳ ${p.price.toLocaleString('en-IN')}</div><div class="qty"><button onclick="changeQty('${id}',-1)">−</button> ${cart[id]} <button onclick="changeQty('${id}',1)">+</button></div><b>৳ ${sub.toLocaleString('en-IN')}</b></div>`});
+document.getElementById('cartItems').innerHTML=html||'<p>Your cart is empty.</p>';
+document.getElementById('cartTotal').textContent='Total: ৳ '+total.toLocaleString('en-IN');
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function checkout(){
+if(!Object.values(cart).some(n=>n>0)){alert('Your cart is empty');return}
+closePanels();let total=0,html='<h3>Order Summary</h3>';
+Object.keys(cart).forEach(id=>{if(cart[id]>0){let p=products[id],sub=p.price*cart[id];total+=sub;html+=`<p>${p.name} × ${cart[id]} — ৳ ${sub.toLocaleString('en-IN')}</p>`}});
+document.getElementById('checkoutSummary').innerHTML=html+'<b>Total: ৳ '+total.toLocaleString('en-IN')+'</b>';
+document.getElementById('checkoutPanel').style.display='flex';
+}
+function submitOrder(e){e.preventDefault();let name=document.getElementById('customerName').value,phone=document.getElementById('customerPhone').value,address=document.getElementById('customerAddress').value;alert('Demo order details entered.\nName: '+name+'\nPhone: '+phone+'\nAddress: '+address+'\n\nNo order was sent to the seller yet.');}
+function searchProducts(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'block':'none')}
+updateCount();
 </script>
 </body>
-  </html>
+</html>
