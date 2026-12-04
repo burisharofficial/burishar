@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BURISHAR - Online Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#102b25;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:3px}
+.search{padding:20px;text-align:center;background:white}
+.search input{width:85%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+nav{display:flex;justify-content:center;gap:22px;padding:15px;background:#fff;flex-wrap:wrap}
+nav a{color:#173b30;text-decoration:none;font-weight:bold}
+.hero{margin:18px;padding:35px 20px;background:#dcebe3;border-radius:12px;text-align:center}
+.hero h2{font-size:27px;color:#102b25}
+.hero button{background:#102b25;color:white;padding:13px 25px;border:0;border-radius:7px}
+.products{padding:18px}
+.products h2{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:22px 10px;text-align:center;border-radius:10px}
+.card .emoji{font-size:38px}
+.card button{background:#173b30;color:white;border:0;padding:9px 15px;border-radius:5px}
+footer{text-align:center;background:#102b25;color:white;padding:22px;margin-top:25px}
+</style>
+</head>
+<body>
+<header><h1>BURISHAR</h1><p>Your Premium Online Marketplace</p></header>
+<div class="search"><input type="search" placeholder="Search products..."></div>
+<nav><a href="#">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<section class="hero"><h2>Welcome to BURISHAR</h2><p>Discover Quality Products at Great Prices.</p><button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button></section>
+<section class="products" id="products"><h2>Shop by Category</h2><div class="grid">
+<div class="card"><div class="emoji">👕</div><h3>Fashion</h3><button>Explore</button></div>
+<div class="card"><div class="emoji">📱</div><h3>Electronics</h3><button>Explore</button></div>
+<div class="card"><div class="emoji">👟</div><h3>Shoes</h3><button>Explore</button></div>
+<div class="card"><div class="emoji">⌚</div><h3>Accessories</h3><button>Explore</button></div>
+</div></section>
+<footer id="about"><h3>About BURISHAR</h3><p>Your online shopping destination.</p><p id="contact">Contact: burisharofficial</p><p>© 2026 BURISHAR</p></footer>
+</body>
+</html>
